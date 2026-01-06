@@ -1,0 +1,484 @@
+@property --x {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 50%;
+}
+
+@property --y {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 50%;
+}
+
+:root {
+    --accent: #00bfff;
+    --accent-dark: #0080ff;
+
+    /* glow tuning */
+    --glow-speed: 16s;
+    --glow-opacity: 0.9;
+
+    /* makes accent feel stronger without neon */
+    --accent-strong: color-mix(in srgb, var(--accent) 85%, white 15%);
+}
+
+/* General styles */
+body {
+    margin: 0;
+    font-family: "BBH Bartle", sans-serif;
+    color: #fff;
+    background: #111;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: 100vh;
+    padding: 2rem;
+    overflow-x: hidden;
+}
+
+
+/* REMOVE background layers completely */
+.background-container {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    /* adjust: 0.15–0.35 */
+    filter: blur(3px) saturate(1.1);
+    transform: scale(1.05);
+    /* avoids edge blur seams */
+    transition: background-image 0.6s ease, opacity 0.6s ease;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    /* darken for readability */
+    background: rgba(0, 0, 0, 0.45);
+}
+
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Center intro */
+.intro-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Intro card */
+.intro-card {
+    width: 500px;
+    max-width: 520px;
+    background: rgba(18, 18, 24, 0.62);
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+    padding: 2.2rem 2rem;
+
+
+    box-shadow:
+        0 18px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* stop moving ONLY the card */
+.intro-card.submitted {
+    transform: none;
+    opacity: 0.95;
+    padding-top: 5px;
+    padding-bottom: 7px;
+}
+
+/* move the whole wrapper (frame + card together) */
+.aura-frame.submitted {
+    transform: translateY(-50px);
+}
+
+
+
+.intro-card h1 {
+    font-size: 3rem;
+    color: var(--accent-strong);
+    margin: 0 0 0.5rem;
+
+    text-shadow: 0 12px 35px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.intro-card p {
+    font-size: 1.15rem;
+    margin: 0 0 1.5rem;
+    color: #cfcfe0;
+}
+
+/* Form */
+form {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+/* Search input */
+input[type="text"] {
+    padding: 0.85rem 1.1rem;
+    flex: 1;
+
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    outline: none;
+
+    font-size: 1rem;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input[type="text"]:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow:
+        0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Main button */
+button {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #111;
+
+    border: none;
+    border-radius: 99px;
+    padding: 0.85rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 28px color-mix(in srgb, var(--accent) 45%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.05);
+    box-shadow:
+        0 14px 36px color-mix(in srgb, var(--accent) 65%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.action-button {
+    font-size: 0.9rem;
+}
+
+/* Error */
+p.error {
+    color: #ff6b6b;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+/* Song card */
+.song-card {
+    position: relative;
+    z-index: 1;
+
+    background: rgba(18, 18, 24, 0.55);
+    backdrop-filter: blur(8px);
+
+    border-radius: 18px;
+    padding: 1.6rem;
+    margin-top: 1.5rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow:
+        0 18px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+    transition: transform 0.25s ease;
+}
+
+.song-card:hover {
+    transform: translateY(-5px);
+}
+
+/* animated glow behind card */
+.song-card::before {
+    content: "";
+    position: absolute;
+    inset: -90px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(250px circle at var(--x) var(--y),
+            color-mix(in srgb, var(--accent) 70%, transparent),
+            transparent 70%);
+
+    filter: blur(90px);
+    opacity: var(--glow-opacity);
+
+    animation: auraMove var(--glow-speed) linear infinite;
+}
+
+@keyframes auraMove {
+    0% {
+        --x: 20%;
+        --y: 30%;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        --x: 80%;
+        --y: 70%;
+        transform: scale(1.08) rotate(4deg);
+    }
+
+    100% {
+        --x: 20%;
+        --y: 30%;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.song-card img {
+    width: 200px;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+}
+
+.song-card h2 {
+    color: var(--accent);
+    margin: 0.2rem 0 0.35rem;
+    color: var(--accent)
+}
+
+.song-card p {
+    color: #c8c8d6;
+    margin: 0.2rem 0 1rem;
+}
+
+/* Audio player */
+audio {
+    width: 100%;
+    margin-top: 0.5rem;
+    outline: none;
+    border-radius: 10px;
+}
+
+/* Song action buttons row */
+.song-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.song-actions button {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Recent searches */
+.recent-searches {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+/* Color palette */
+.color-palette {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.35));
+}
+
+.color-block {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+
+    position: relative;
+    transition: transform 0.15s ease;
+}
+
+.color-block:hover {
+    transform: scale(1.18);
+    z-index: 2;
+}
+
+/* Hex tooltip */
+.color-block:hover::after {
+    content: attr(data-hex);
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    padding: 2px 8px;
+
+    font-size: 0.8rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Border frame */
+
+/* ===== AURA FRAME (clean + working) ===== */
+
+/* keep the SVG filter in the DOM but invisible */
+.aura-frame__svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* ===== FINAL, GUARANTEED FIX ===== */
+
+.aura-frame {
+    position: relative;
+    isolation: isolate;
+    padding-block: 5px;
+    /* top + bottom */
+    margin-top: 28px;
+    margin-bottom: 28px;
+    /* critical: isolates blend/filter effects */
+}
+
+/* Card ALWAYS on top */
+.aura-frame>.intro-card {
+    position: relative;
+    z-index: 1;
+    padding-block: 0px;
+    /* top + bottom */
+    margin-top: 0px;
+    margin-bottom: 0px;
+
+    /* critical: isolates blend/filter effects */
+}
+
+/* Frame is physically behind the card */
+.aura-frame__layers {
+    position: absolute;
+    inset: -7px -10px -7px -10px;
+    z-index: 5;
+    /* ← this is the key */
+    pointer-events: none;
+}
+
+/* All frame layers stay behind */
+.aura-frame__layers>div {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    pointer-events: none;
+    box-sizing: border-box;
+    transform: translateZ(0);
+}
+
+
+
+/* hide frame when not enabled */
+.aura-frame:not(.is-on) .aura-frame__layers {
+    display: none;
+}
+
+
+
+/* apply the displacement effect to your card border */
+
+
+/* ===== layer looks ===== */
+
+/* base border */
+.aura-frame__border {
+    z-index: 3;
+    border: 2px solid var(--accent);
+    filter: url(#aura-frame-displace);
+}
+
+/* glows */
+.aura-frame__glow1 {
+    z-index: 2;
+    border: 2px solid var(--accent);
+
+    filter: blur(1px);
+}
+
+.aura-frame__glow2 {
+    z-index: 1;
+    border: 2px solid var(--accent);
+    filter: blur(4px);
+}
+
+/* overlays */
+
+
+/* background glow behind everything */
+.aura-frame__bg {
+    z-index: -1;
+    filter: blur(32px);
+    transform: scale(1.08);
+    opacity: 0.25;
+    background: linear-gradient(-30deg,
+            var(--accent),
+            transparent,
+            var(--accent-dark));
+}
+
+/* God help me I finally got it working */
+
+/* --- Make the frame wrapper the exact same width as the card (Chrome fix) --- */
+
+
+/* --- Make the frame wrapper the exact same width as the card (Chrome fix) --- */
